@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameDev Academy — Belajar Pengembangan Game</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#6f42c1; /* purple */
+      --accent-2:#00b4d8; /* cyan */
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.06);
+    }
+    body{
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,#0f172a 0%, #071029 100%);
+      color:#ffffff; /* Changed from #e6eef8 to #ffffff */
+      -webkit-font-smoothing:antialiased;
+      min-height: 100vh;
+    }
+    .nav-link{color:rgba(255,255,255,0.9) !important} /* Changed from rgba(230,238,248,0.85) */
+    .hero{
+      padding:6rem 0 4rem;
+      background: linear-gradient(120deg, rgba(111,66,193,0.18), rgba(0,180,216,0.06));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .glass-card{
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:16px;
+      padding:1.6rem;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: all 0.3s ease;
+      color: #ffffff; /* Added white text for glass cards */
+    }
+    .feature-icon{
+      width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:700
+    }
+    .badge-soft{background:rgba(111,66,193,0.14);color:var(--accent);padding:.25rem .6rem;border-radius:999px;font-weight:600}
+    .card-tilt{transform: perspective(1000px) rotateX(0.5deg) rotateY(-0.5deg)}
+    .course-card:hover{transform: translateY(-8px);transition:all .25s ease}
+    .footer{font-size:.9rem;color:rgba(255,255,255,0.8)} /* Changed from rgba(230,238,248,0.6) */
+
+    /* Accent line animation */
+    .accent-line{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:120px}
+
+    /* Project grid */
+    .project-img{height:180px;object-fit:cover;border-radius:12px}
+
+    /* timeline */
+    .timeline{position:relative;padding-left:1.5rem}
+    .timeline:before{content:'';position:absolute;left:8px;top:0;bottom:0;width:3px;background:linear-gradient(#6f42c1,#00b4d8);border-radius:2px}
+    .timeline-item{position:relative;margin-bottom:1.6rem;padding-left:1.2rem}
+    .timeline-item:before{content:'';position:absolute;left:-2px;top:6px;width:14px;height:14px;border-radius:50%;background:#0b1220;border:4px solid white}
+
+    /* Page Transitions */
+    .page-section {
+      display: none;
+    }
+    .page-active {
+      display: block;
+    }
+    .main-content {
+      display: block;
+    }
+
+    /* Form Styling */
+    .form-control, .form-select {
+      background-color: rgba(255,255,255,0.05) !important;
+      border: 1px solid rgba(255,255,255,0.1) !important;
+      color: white !important;
+    }
+    .form-control:focus, .form-select:focus {
+      background-color: rgba(255,255,255,0.08) !important;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 0.25rem rgba(111,66,193,0.25) !important;
+    }
+    .form-control::placeholder {
+      color: rgba(255,255,255,0.7) !important; /* Changed from rgba(255,255,255,0.5) */
+    }
+
+    /* Text color fixes */
+    .text-light { color: #ffffff !important; }
+    .text-muted { color: rgba(255,255,255,0.85) !important; } /* Changed from Bootstrap default */
+    p { color: #ffffff !important; }
+    li { color: #ffffff !important; }
+    small { color: rgba(255,255,255,0.9) !important; }
+    
+    /* Specific fixes for elements that were hardcoded */
+    .course-card p, 
+    .glass-card p, 
+    .timeline-item p,
+    .footer small {
+      color: #ffffff !important;
+    }
+
+    /* Back Button */
+    .back-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white !important;
+      padding: 0.5rem 1.5rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    .back-btn:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-3px);
+      color: white !important;
+    }
+
+    /* Course Module Cards */
+    .module-card {
+      height: 100%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #ffffff !important;
+    }
+    .module-card:hover {
+      border-color: var(--accent) !important;
+      box-shadow: 0 10px 40px rgba(111,66,193,0.2) !important;
+    }
+    
+    /* Fix for all text inside glass cards */
+    .glass-card h1,
+    .glass-card h2,
+    .glass-card h3,
+    .glass-card h4,
+    .glass-card h5,
+    .glass-card h6,
+    .glass-card p,
+    .glass-card span,
+    .glass-card div,
+    .glass-card small {
+      color: #ffffff !important;
+    }
+    
+    /* Fix for lists */
+    ul, ol {
+      color: #ffffff !important;
+    }
+    
+    /* Fix for all paragraphs and text elements */
+    h1, h2, h3, h4, h5, h6, p, span, div, li {
+      color: #ffffff !important;
+    }
+
+    @media (max-width:767px){
+      .hero{padding:4rem 0 2rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-transparent py-3 fixed-top" style="background-color: rgba(15, 23, 42, 0.9) !important; backdrop-filter: blur(10px);">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#" onclick="showPage('main')">
+        <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(45deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:white">GD</div>
+        <div class="ms-2">
+          <div style="font-weight:700;color:#ffffff">GameDev Academy</div>
+          <small style="font-size:.7rem;color:rgba(255,255,255,0.8)">Belajar bikin game dari nol</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('main')">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('courses')">Kursus</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects" onclick="showPage('main')">Proyek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resources" onclick="showPage('main')">Sumber</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" onclick="showPage('main')">Kontak</a></li>
+          <li class="nav-item ms-3 d-none d-lg-block"><a class="btn btn-outline-light btn-sm" href="#contact" onclick="showPage('main')">Daftar Gratis</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT (Default Page) -->
+  <div id="main-page" class="main-content">
+    <!-- HERO -->
+    <header class="hero" style="padding-top: 80px;">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7" data-aos="fade-up">
+            <h1 style="font-weight:800;line-height:1.02;font-size:2.4rem;color:#ffffff">Belajar Pengembangan Game — Praktis, Terstruktur, Seru</h1>
+            <p style="color:#ffffff">Mulai dari konsep sampai rilis: desain, programming, art, audio, dan deployment. Cocok untuk siswa SMK, mahasiswa, dan pembuat game indie.</p>
+
+            <div class="d-flex gap-2 mt-3">
+              <a href="#" class="btn btn-lg btn-primary shadow-sm" onclick="showPage('courses')">Mulai Belajar</a>
+              <a href="#projects" class="btn btn-lg btn-outline-light">Lihat Proyek</a>
+            </div>
+
+            <div class="mt-4 d-flex gap-3 align-items-center">
+              <div class="me-3">
+                <div class="badge-soft">Kurikulum Terbaru</div>
+              </div>
+              <div style="color:#ffffff">Lebih dari <strong>30+</strong> modul dan <strong>10</strong> proyek praktis.</div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 mt-4 mt-lg-0" data-aos="zoom-in">
+            <div class="glass-card card-tilt">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <div style="font-size:.8rem;color:#ffffff">Kursus Unggulan</div>
+                  <div style="font-weight:700;font-size:1.1rem;color:#ffffff">Game Programming — Unity & C#</div>
+                </div>
+                <div class="text-end">
+                  <div style="font-size:.8rem;color:#ffffff">Durasi</div>
+                  <div style="font-weight:700;color:#ffffff">12 minggu</div>
+                </div>
+              </div>
+
+              <hr style="border-top:1px dashed rgba(255,255,255,0.1)">
+
+              <div class="d-flex gap-2">
+                <div class="feature-icon">C#</div>
+                <div class="flex-grow-1">
+                  <div style="font-weight:700;color:#ffffff">Scripting & Gameplay</div>
+                  <div style="font-size:.85rem;color:#ffffff">Dasar-dasar syntax, OOP, dan pola desain game.</div>
+                </div>
+              </div>
+
+              <div class="mt-3 d-flex justify-content-between align-items-center">
+                <small style="color:#ffffff">Level: Pemula → Menengah</small>
+                <div class="d-flex gap-2">
+                  <a class="btn btn-sm btn-light" href="#" onclick="showPage('courses')">Lihat Kurikulum</a>
+                  <a class="btn btn-sm btn-outline-light" href="#contact">Daftar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- accent line -->
+        <div class="mt-4">
+          <div class="accent-line" data-aos="fade-right"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FEATURES -->
+    <section class="py-5" id="why">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card h-100">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="feature-icon">📘</div>
+                <div>
+                  <h5 style="margin-bottom:.2rem;color:#ffffff">Pembelajaran Hands-on</h5>
+                  <p class="mb-0" style="color:#ffffff">Praktik langsung dengan contoh nyata — kamu membuat game, bukan sekadar nonton video.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="glass-card h-100">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="feature-icon">🧩</div>
+                <div>
+                  <h5 style="margin-bottom:.2rem;color:#ffffff">Kurikulum Modular</h5>
+                  <p class="mb-0" style="color:#ffffff">Pelajari bagian yang kamu butuhkan: programming, art, audio, atau publishing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="glass-card h-100">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="feature-icon">🚀</div>
+                <div>
+                  <h5 style="margin-bottom:.2rem;color:#ffffff">Proyek Rilis</h5>
+                  <p class="mb-0" style="color:#ffffff">Selesaikan proyek yang bisa ditampilkan di portofolio dan dipublikasikan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES PREVIEW -->
+    <section class="py-5" id="courses-preview">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3 data-aos="fade-up" style="color:#ffffff">Kursus & Modul</h3>
+            <p style="color:#ffffff">Pilih jalur pembelajaran yang sesuai.</p>
+          </div>
+          <div>
+            <a class="btn btn-sm btn-outline-light" href="#" onclick="showPage('courses')">Lihat Semua Modul</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card course-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5 style="color:#ffffff">Unity + C#</h5>
+                  <div style="font-size:.85rem;color:#ffffff">Platform: PC & Mobile</div>
+                </div>
+                <div class="text-end">
+                  <div style="font-weight:700;color:#ffffff">12 wk</div>
+                  <div style="font-size:.8rem;color:#ffffff">Project</div>
+                </div>
+              </div>
+
+              <p class="mt-3" style="color:#ffffff">From scripting basics to optimizing gameplay. Includes AI, physics, and UI systems.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a class="btn btn-sm btn-primary" href="#" onclick="showPage('courses')">Mulai</a>
+                <a class="btn btn-sm btn-outline-light" href="#" onclick="showPage('courses')">Rincian</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="glass-card course-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5 style="color:#ffffff">Game Art & Pixel</h5>
+                  <div style="font-size:.85rem;color:#ffffff">2D / Pixel / VFX</div>
+                </div>
+                <div class="text-end">
+                  <div style="font-weight:700;color:#ffffff">8 wk</div>
+                  <div style="font-size:.8rem;color:#ffffff">Project</div>
+                </div>
+              </div>
+              <p class="mt-3" style="color:#ffffff">Membuat sprite, animasi, tilemaps, dan efek partikel yang menarik.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a class="btn btn-sm btn-primary" href="#" onclick="showPage('courses')">Mulai</a>
+                <a class="btn btn-sm btn-outline-light" href="#" onclick="showPage('courses')">Rincian</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="glass-card course-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5 style="color:#ffffff">Sound & Music</h5>
+                  <div style="font-size:.85rem;color:#ffffff">SFX / OST</div>
+                </div>
+                <div class="text-end">
+                  <div style="font-weight:700;color:#ffffff">4 wk</div>
+                  <div style="font-size:.8rem;color:#ffffff">Mini Project</div>
+                </div>
+              </div>
+              <p class="mt-3" style="color:#ffffff">Pelajari desain suara, mixing dasar, dan musik adaptif untuk game.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a class="btn btn-sm btn-primary" href="#" onclick="showPage('courses')">Mulai</a>
+                <a class="btn btn-sm btn-outline-light" href="#" onclick="showPage('courses')">Rincian</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE LEARNING PATH -->
+    <section class="py-5 bg-transparent" id="path">
+      <div class="container">
+        <h3 data-aos="fade-up" style="color:#ffffff">Jalur Pembelajaran</h3>
+        <p style="color:#ffffff">Langkah demi langkah sampai kamu bisa merilis game.</p>
+
+        <div class="timeline mt-4">
+          <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+            <h6 style="color:#ffffff">1. Dasar Pemrograman</h6>
+            <p class="mb-0" style="color:#ffffff">Belajar C#, struktur data, kontrol alur, dan OOP.</p>
+          </div>
+          <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
+            <h6 style="color:#ffffff">2. Gameplay & Prototyping</h6>
+            <p class="mb-0" style="color:#ffffff">Bangun prototype dan iterasi cepat terhadap mekanik inti.</p>
+          </div>
+          <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+            <h6 style="color:#ffffff">3. Art & Audio</h6>
+            <p class="mb-0" style="color:#ffffff">Tambahkan seni, animasi, dan musik untuk memperkaya pengalaman.</p>
+          </div>
+          <div class="timeline-item" data-aos="fade-right" data-aos-delay="400">
+            <h6 style="color:#ffffff">4. Optimasi & Deployment</h6>
+            <p class="mb-0" style="color:#ffffff">Optimasi performa dan rilis ke platform target.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="py-5" id="projects">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3 data-aos="fade-up" style="color:#ffffff">Proyek Siswa</h3>
+            <p style="color:#ffffff">Contoh mini-game yang dibuat oleh peserta.</p>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <!-- project 1 -->
+          <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="100">
+            <div class="glass-card">
+              <img src="https://placehold.co/600x400/10203a/ffffff/png?text=Project+1" alt="project" class="project-img w-100">
+              <h5 class="mt-3" style="color:#ffffff">Pixel Runner</h5>
+              <p style="color:#ffffff">Endless runner dengan art pixel dan level procedural.</p>
+              <div class="d-flex gap-2 mt-2">
+                <a class="btn btn-sm btn-outline-light">Demo</a>
+                <a class="btn btn-sm btn-light">Kode</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- project 2 -->
+          <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="200">
+            <div class="glass-card">
+              <img src="https://placehold.co/600x400/183351/ffffff/png?text=Project+2" alt="project" class="project-img w-100">
+              <h5 class="mt-3" style="color:#ffffff">Puzzle Island</h5>
+              <p style="color:#ffffff">Puzzle adventure yang menekankan mekanik unik.</p>
+              <div class="d-flex gap-2 mt-2">
+                <a class="btn btn-sm btn-outline-light">Demo</a>
+                <a class="btn btn-sm btn-light">Kode</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- project 3 -->
+          <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="300">
+            <div class="glass-card">
+              <img src="https://placehold.co/600x400/0b2545/ffffff/png?text=Project+3" alt="project" class="project-img w-100">
+              <h5 class="mt-3" style="color:#ffffff">Space Defender</h5>
+              <p style="color:#ffffff">Shooter klasik dengan upgrade system.</p>
+              <div class="d-flex gap-2 mt-2">
+                <a class="btn btn-sm btn-outline-light">Demo</a>
+                <a class="btn btn-sm btn-light">Kode</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="py-5 bg-dark" id="resources">
+      <div class="container">
+        <h3 data-aos="fade-up" style="color:#ffffff">Sumber & Tools</h3>
+        <p style="color:#ffffff">Kumpulan link, engine, dan aset gratis untuk memulai.</p>
+
+        <div class="row g-3 mt-3">
+          <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card">
+              <h6 style="color:#ffffff">Game Engine</h6>
+              <ul class="mb-0">
+                <li style="color:#ffffff">Unity</li>
+                <li style="color:#ffffff">Godot</li>
+                <li style="color:#ffffff">Unreal (BluePrint)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="glass-card">
+              <h6 style="color:#ffffff">Assets Gratis</h6>
+              <ul class="mb-0">
+                <li style="color:#ffffff">Kenney</li>
+                <li style="color:#ffffff">OpenGameArt</li>
+                <li style="color:#ffffff">Itch.io (assets)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="glass-card">
+              <h6 style="color:#ffffff">Tools</h6>
+              <ul class="mb-0">
+                <li style="color:#ffffff">VS Code</li>
+                <li style="color:#ffffff">Figma / Aseprite</li>
+                <li style="color:#ffffff">Audacity / LMMS</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+            <div class="glass-card">
+              <h6 style="color:#ffffff">Community</h6>
+              <ul class="mb-0">
+                <li style="color:#ffffff">Discord</li>
+                <li style="color:#ffffff">Reddit r/gamedev</li>
+                <li style="color:#ffffff">Local meetups</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / CTA -->
+    <section class="py-5" id="contact">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-7" data-aos="fade-up">
+            <h3 style="color:#ffffff">Mulai Proyek Pertamamu</h3>
+            <p style="color:#ffffff">Isi formulir singkat, dan dapatkan roadmap gratis untuk 30 hari belajar game development.</p>
+
+            <form class="row g-3 mt-2" id="contact-form">
+              <div class="col-md-6">
+                <input class="form-control bg-transparent text-light" placeholder="Nama" aria-label="Nama" required style="color:#ffffff !important">
+              </div>
+              <div class="col-md-6">
+                <input class="form-control bg-transparent text-light" placeholder="Email" aria-label="Email" type="email" required style="color:#ffffff !important">
+              </div>
+              <div class="col-12">
+                <select class="form-select bg-transparent text-light" required style="color:#ffffff !important">
+                  <option value="" selected disabled style="color:#ffffff">Pilih minat</option>
+                  <option style="color:#000000">Programming (C# / Godot)</option>
+                  <option style="color:#000000">Game Art</option>
+                  <option style="color:#000000">Sound & Music</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary">Dapatkan Roadmap</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="col-md-5 text-center" data-aos="zoom-in">
+            <img src="https://placehold.co/400x300/081226/ffffff/png?text=Your+First+Game" alt="cta" class="img-fluid rounded-3 shadow-lg">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- KURSUS PAGE -->
+  <section id="courses-page" class="page-section" style="padding-top: 100px;">
+    <div class="container">
+      <button class="btn back-btn mb-4" onclick="showPage('main')">
+        ← Kembali ke Beranda
+      </button>
+      
+      <h2 class="fw-bold mb-4" style="color:#ffffff">Kursus Game Development</h2>
+      <p class="mb-5" style="color:#ffffff">Pilih modul pembelajaran yang ingin kamu mulai.</p>
+      
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="glass-card module-card" onclick="showPage('module1')">
+            <h5 style="color:#ffffff">Modul 1: Dasar Pemrograman</h5>
+            <p style="color:#ffffff">Belajar logika pemrograman dan sintaks dasar C# untuk game development.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge-soft">12 Pelajaran</span>
+              <span style="color:#ffffff">≈ 8 jam</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="glass-card module-card" onclick="showPage('module2')">
+            <h5 style="color:#ffffff">Modul 2: Unity Dasar</h5>
+            <p style="color:#ffffff">Pengenalan Unity Engine dan pembuatan game 2D/3D pertama.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge-soft">10 Pelajaran</span>
+              <span style="color:#ffffff">≈ 10 jam</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="glass-card module-card" onclick="showPage('module3')">
+            <h5 style="color:#ffffff">Modul 3: Asset & Animasi</h5>
+            <p style="color:#ffffff">Membuat dan mengelola asset game serta animasi karakter.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge-soft">8 Pelajaran</span>
+              <span style="color:#ffffff">≈ 6 jam</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="glass-card module-card" onclick="showPage('module4')">
+            <h5 style="color:#ffffff">Modul 4: Game Physics</h5>
+            <p style="color:#ffffff">Memahami physics engine dan implementasi dalam game.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge-soft">6 Pelajaran</span>
+              <span style="color:#ffffff">≈ 5 jam</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="glass-card module-card" onclick="showPage('module5')">
+            <h5 style="color:#ffffff">Modul 5: UI/UX Game</h5>
+            <p style="color:#ffffff">Mendesain antarmuka game yang menarik dan user-friendly.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge-soft">7 Pelajaran</span>
+              <span style="color:#ffffff">≈ 4 jam</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="glass-card module-card" onclick="showPage('module6')">
+            <h5 style="color:#ffffff">Modul 6: Deployment</h5>
+            <p style="color:#ffffff">Cara membuild dan mempublikasikan game ke berbagai platform.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge-soft">5 Pelajaran</span>
+              <span style="color:#ffffff">≈ 3 jam</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE PAGES -->
+  <div id="module1" class="page-section" style="padding-top: 100px;">
+    <div class="container">
+      <button class="btn back-btn mb-4" onclick="showPage('courses')">
+        ← Kembali ke Kursus
+      </button>
+      
+      <h2 class="fw-bold mb-4" style="color:#ffffff">Modul 1: Dasar Pemrograman untuk Game</h2>
+      
+      <div class="glass-card p-4 mb-4">
+        <h4 style="color:#ffffff">📚 Pengenalan</h4>
+        <p style="color:#ffffff">Modul ini membahas dasar-dasar logika pemrograman yang digunakan pada pengembangan game. Kamu akan belajar sintaks dasar C# dan konsep pemrograman berorientasi objek.</p>
+      </div>
+      
+      <div class="glass-card p-4 mb-4">
+        <h4 style="color:#ffffff">📖 Materi Pembelajaran:</h4>
+        <ul style="color:#ffffff">
+          <li style="color:#ffffff"><strong>Pertemuan 1:</strong> Variabel & Tipe Data</li>
+          <li style="color:#ffffff"><strong>Pertemuan 2:</strong> Operator dan Ekspresi</li>
+          <li style="color:#ffffff"><strong>Pertemuan 3:</strong> Fungsi dan Method</li>
+          <li style="color:#ffffff"><strong>Pertemuan 4:</strong> Conditional Statements (if/else, switch)</li>
+          <li style="color:#ffffff"><strong>Pertemuan 5:</strong> Looping (for, while, foreach)</li>
+          <li style="color:#ffffff"><strong>Pertemuan 6:</strong> Array dan Collections</li>
+          <li style="color:#ffffff"><strong>Pertemuan 7:</strong> Pengenalan OOP: Class dan Object</li>
+          <li style="color:#ffffff"><strong>Pertemuan 8:</strong> Inheritance dan Polymorphism</li>
+        </ul>
+      </div>
+      
+      <div class="glass-card p-4">
+        <h4 style="color:#ffffff">🎯 Latihan Praktik:</h4>
+        <p style="color:#ffffff">Buat program sederhana untuk menggerakkan karakter menggunakan logika dasar. Implementasikan sistem skor sederhana dan kondisi menang/kalah.</p>
+        <button class="btn btn-primary mt-3">Mulai Latihan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="py-4 footer">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <strong style="color:#ffffff">GameDev Academy</strong>
+        <div style="color:#ffffff">© <span id="year"></span> — Dibuat dengan ❤️ untuk pembelajar</div>
+      </div>
+      <div>
+        <small style="color:#ffffff">Design: Modern · Code: Minimal · Learning: Practical</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({duration:800,once:true});
+    
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Page Navigation System
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-section, .main-content').forEach(page => {
+        page.style.display = 'none';
+      });
+      
+      // Show selected page
+      const pageToShow = document.getElementById(pageId + '-page') || document.getElementById(pageId);
+      if (pageToShow) {
+        pageToShow.style.display = 'block';
+        window.scrollTo(0, 0);
+      } else {
+        // Default to main page
+        document.getElementById('main-page').style.display = 'block';
+      }
+    }
+    
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const targetElement = document.querySelector(href);
+          if (targetElement) {
+            // Check if we're on main page
+            if (document.getElementById('main-page').style.display !== 'none') {
+              targetElement.scrollIntoView({behavior: 'smooth'});
+            } else {
+              // Switch to main page first, then scroll
+              showPage('main');
+              setTimeout(() => {
+                const element = document.querySelector(href);
+                if (element) {
+                  element.scrollIntoView({behavior: 'smooth'});
+                }
+              }, 100);
+            }
+          }
+        }
+      });
+    });
+    
+    // Form submission
+    document.getElementById('contact-form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Terima kasih! Roadmap akan dikirim ke email Anda dalam 24 jam.');
+      this.reset();
+    });
+    
+    // Initialize - show main page
+    window.onload = function() {
+      showPage('main');
+    };
+  </script>
+</body>
+</html>
